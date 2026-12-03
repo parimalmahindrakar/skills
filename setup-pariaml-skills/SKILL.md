@@ -1,11 +1,11 @@
 ---
 name: setup-parimal-skills
-description: One-time project setup: creates frontend/, backend/, issues/ and a CLAUDE.md in the root, frontend/ and backend/, with separate git repos for frontend and backend, a blank backend Dockerfile, and backend-only tests.
+description: One-time project setup: creates frontend/, backend/, issues/ and a CLAUDE.md in the root, frontend/ and backend/, with separate git repos for frontend and backend, a blank backend Dockerfile, and backend-only tests. Safe on existing projects.
 ---
 
 # Setup Parimal Skills
 
-Set up a new project once so the other skills (grill-with-docs, implement, code-review, etc.) know the layout, stack, git workflow, and where issues and docs live. Run only when the user invokes it. Explore first, confirm with the user, then write. Never overwrite or delete existing files.
+Set up a project once so the other skills (grill-with-docs, implement, code-review, etc.) know the layout, stack, git workflow, and where issues and docs live. Works on empty and existing projects. Run only when the user invokes it. Explore first, confirm with the user, then write. Never overwrite, move, or delete existing files or code.
 
 ## Step 1: Explore
 
@@ -14,15 +14,19 @@ Check, without assuming:
 - Whether `frontend/.git` and `backend/.git` already exist.
 - Whether the project root itself is a git repo (it should not be).
 
+## Step 1b: Compare with the rules (existing projects only)
+
+If the project already has code, compare it with the rules in the CLAUDE.md blocks below and list any differences, for example an entity missing one of the five files, pip or poetry instead of uv, or tests inside frontend/. Show the list to the user. Do not change or move any existing code. Ask whether to write the rules as they are, or adjust the rules to match what exists.
+
 ## Step 2: Ask (only what is unknown)
 
 One short question at a time, recommended answer first:
-1. Default branch name for the two repos (recommend `master`).
+1. Default branch name for the two repos (recommend `master`). If the repos already exist, read it from them instead of asking.
 2. Anything in the layout below the user wants changed.
 
 ## Step 3: Show a draft
 
-Show the folder tree to be created and the three `CLAUDE.md` files. Let the user edit before writing.
+Show the folder tree to be created (only the missing parts) and the three `CLAUDE.md` files. Let the user edit before writing.
 
 ## Step 4: Create
 
@@ -43,8 +47,8 @@ project-root/          # NOT a git repo
 ```
 
 Rules:
-- Run `git init -b <default-branch>` inside `frontend/` and inside `backend/`. Do not run `git init` at the project root.
-- `backend/Dockerfile` is an empty file. Do not write any Docker content.
+- Run `git init -b <default-branch>` inside `frontend/` and inside `backend/` only if they are not already git repos. Never run `git init` at the project root.
+- `backend/Dockerfile` is an empty file. Do not write any Docker content. Leave an existing Dockerfile untouched.
 - Tests exist for the backend only: create `backend/tests/`. Do not create any test folder, config, or tooling in `frontend/`.
 - Do not scaffold application code (no `app/`, no `pyproject.toml`, no React app) unless the user asks.
 - For each `CLAUDE.md` below: if the file exists, add or update the content in place and leave everything else untouched.
@@ -136,4 +140,4 @@ Replace the default branch name in the root file with the answer from Step 2.
 
 ## Step 5: Done
 
-Tell the user what was created and that the other skills read these files. They can edit any `CLAUDE.md`, `issues/`, `CONTEXT.md`, and `docs/adr/` directly later; re-running is only needed to start over.
+Tell the user what was created, what was skipped because it already existed, and any differences found in Step 1b. Say that the other skills read these files. They can edit any `CLAUDE.md`, `issues/`, `CONTEXT.md`, and `docs/adr/` directly later; re-running is only needed to start over.
