@@ -141,3 +141,10 @@ Replace the default branch name in the root file with the answer from Step 2.
 ## Step 5: Done
 
 Tell the user what was created, what was skipped because it already existed, and any differences found in Step 1b. Say that the other skills read these files. They can edit any `CLAUDE.md`, `issues/`, `CONTEXT.md`, and `docs/adr/` directly later; re-running is only needed to start over.
+
+Stop here. Do not create issues, specs, or application code, and do not continue into the next steps on your own. Tell the user the next steps, in this order, and wait for them to ask for each:
+1. Write or review the project README.
+2. Run grill-with-docs on the README.
+3. Write the spec file.
+4. Create issues in `issues/` from the spec.
+5. Build one issue at a time.
