@@ -1,7 +1,7 @@
 {
   "name": "parimal",
   "description": "Skills for my development workflow: React frontend, modular FastAPI backend, uv.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Parimal"
   }
