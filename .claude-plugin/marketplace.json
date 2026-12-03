@@ -1,0 +1,14 @@
+{
+  "name": "skills",
+  "owner": {
+    "name": "Parimal"
+  },
+  "plugins": [
+    {
+      "name": "parimal",
+      "source": "./",
+      "description": "Skills for my development workflow: React frontend, modular FastAPI backend, uv."
+    }
+  ]
+}
+
